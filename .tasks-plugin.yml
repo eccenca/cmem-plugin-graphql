@@ -8,12 +8,12 @@ tasks:
     desc: Install plugin package in Corporate Memory
     cmds:
       - task build
-      - poetry run cmemc admin workspace python install dist/cmem_plugin_graphql*.tar.gz
-      - poetry run cmemc admin workspace python list-plugins
+      - uv run cmemc admin workspace python install dist/cmem_plugin_graphql*.tar.gz
+      - uv run cmemc admin workspace python list-plugins
 
   uninstall:
     desc: Uninstall plugin package in Corporate Memory
     cmds:
       - task build
-      - poetry run cmemc admin workspace python uninstall cmem-plugin-graphql
-      - poetry run cmemc admin workspace python list-plugins
+      - uv run cmemc admin workspace python uninstall cmem-plugin-graphql
+      - uv run cmemc admin workspace python list-plugins

@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 ### Changed
 
 - updated dependencies and template
+  - the project is built and its dependencies managed with [uv](https://docs.astral.sh/uv/)
+    instead of poetry, so a checkout installs with `task uv:install` and `uv.lock` replaces
+    `poetry.lock`. The published package is unchanged apart from its metadata, which now
+    declares the license as an SPDX expression
+  - security fixes in `aiohttp`, `certifi`, `dnspython`, `pillow`, `semver`, `setuptools`
+    and `soupsieve`
+
+### Removed
+
+- the deprecated `License :: OSI Approved :: Apache Software License` classifier, which the
+  `License-Expression: Apache-2.0` metadata field now carries
 
 ## [7.0.0] 2026-09-16
 

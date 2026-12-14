@@ -24,7 +24,7 @@ dependencies = [
     "graphql-core>=3.2.12,<4",
     "gql[aiohttp]>=4.0.0,<5",
     "Jinja2>=3.1.6,<4",
-    "validators>=0.35.0,<0.36",
+    "validators>=0.36.0,<0.37",
 ]
 
 [project.urls]

@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 # Install dependencies
-poetry install
+task uv:install          # or: uv sync
 
 # Run all checks (linters + tests)
 task check
@@ -27,7 +27,7 @@ task format:fix          # auto-format + safe fixes
 task format:fix-unsafe   # auto-format + unsafe fixes
 
 # Build distribution
-task build               # poetry build + export requirements.txt
+task build               # uv build + export dist/requirements.txt
 
 # Install/uninstall plugin in a CMEM workspace
 task install             # build + cmemc admin workspace python install
@@ -72,8 +72,8 @@ tests/
 
 | Category | Key packages |
 |----------|-------------|
-| Runtime | `graphql-core`, `gql[all]`, `Jinja2`, `validators` |
-| CMEM base | `cmem-plugin-base ^4.19.0` (declared as a Poetry `[tool.poetry.dependencies.cmem-plugin-base]` extra) |
+| Runtime | `graphql-core`, `gql[aiohttp]`, `Jinja2`, `validators` |
+| CMEM base | `cmem-plugin-base >=4.20.0,<5` (in `[project] dependencies`) |
 | Dev | `ruff`, `mypy`, `deptry`, `trivy-py-ecc`, `pytest` + cov, html, memray, dotenv |
 
 Python version: **3.13** (pinned in `.python-version`).
@@ -82,4 +82,4 @@ Python version: **3.13** (pinned in `.python-version`).
 
 - `.github/workflows/check.yml` — runs mypy, ruff, pytest, deptry, trivy on PRs/pushes to `main`/`develop`.
 - `.github/workflows/publish.yml` — publishes to PyPI on tag push or manual dispatch.
-- Pre-commit hooks mirror the CI linters (ruff, poetry-check, poetry-lock) plus trivy.
+- Pre-commit hooks mirror the CI linters (ruff, uv-lock, uv-sync) plus trivy.

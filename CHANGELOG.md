@@ -16,6 +16,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
     declares the license as an SPDX expression
   - security fixes in `aiohttp`, `certifi`, `dnspython`, `pillow`, `semver`, `setuptools`
     and `soupsieve`
+  - `validators` 0.36, which validates the **GraphQL URL** parameter more strictly: an
+    endpoint whose host name ends in a label containing an underscore, such as
+    `http://example.my_host/graphql`, is now rejected as invalid
 
 ### Removed
 

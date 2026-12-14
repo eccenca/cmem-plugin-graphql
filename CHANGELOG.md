@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](https://semver.org/)
 
-## [Unreleased]
+## [7.0.1] 2026-12-14
 
 ### Changed
 
@@ -13,17 +13,13 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
   - the project is built and its dependencies managed with [uv](https://docs.astral.sh/uv/)
     instead of poetry, so a checkout installs with `task uv:install` and `uv.lock` replaces
     `poetry.lock`. The published package is unchanged apart from its metadata, which now
-    declares the license as an SPDX expression
+    declares the license as the SPDX expression `Apache-2.0` in place of the deprecated
+    `License :: OSI Approved :: Apache Software License` classifier
   - security fixes in `aiohttp`, `certifi`, `dnspython`, `pillow`, `semver`, `setuptools`
     and `soupsieve`
   - `validators` 0.36, which validates the **GraphQL URL** parameter more strictly: an
     endpoint whose host name ends in a label containing an underscore, such as
     `http://example.my_host/graphql`, is now rejected as invalid
-
-### Removed
-
-- the deprecated `License :: OSI Approved :: Apache Software License` classifier, which the
-  `License-Expression: Apache-2.0` metadata field now carries
 
 ## [7.0.0] 2026-09-16
 
